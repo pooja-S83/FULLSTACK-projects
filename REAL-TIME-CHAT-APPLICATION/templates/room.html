@@ -25,13 +25,11 @@
     content.classList.add("text", msgClass);
 
     if (isSelf) {
-      // Your message
       content.innerHTML = `
         <span>${msg}</span>
         <span class="muted">${new Date().toLocaleTimeString()}</span>
       `;
     } else {
-      // Others' messages
       content.innerHTML = `
         <span class="sender-name"><strong>${name}</strong></span>
         <span>${msg}</span>
@@ -43,7 +41,6 @@
     messages.scrollTop = messages.scrollHeight;
   };
 
-  // Listen for incoming messages
   socketio.on("message", (data) => {
     createMessage(data.name, data.message);
   });
