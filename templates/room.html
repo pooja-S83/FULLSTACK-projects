@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="message-box">
+  <h2>Chat Room: {{ code }}</h2>
+  <div class="messages" id="messages"></div>
+  <div class="inputs">
+    <input type="text" placeholder="Message" name="message" id="message" />
+    <button type="button" name="send" id="send-btn" onClick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script src="//cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+<script type="text/javascript">
+  const socketio = io();
+  const messages = document.getElementById("messages");
+  const username = "{{ session['name'] }}";
+
+  // Function to create a chat message
+  const createMessage = (name, msg) => {
+    const isSelf = name === username;
+    const msgClass = isSelf ? "self-message" : "other-message";
+
+    const content = document.createElement("div");
+    content.classList.add("text", msgClass);
+
+    if (isSelf) {
+      // Your message
+      content.innerHTML = `
+        <span>${msg}</span>
+        <span class="muted">${new Date().toLocaleTimeString()}</span>
+      `;
+    } else {
+      // Others' messages
+      content.innerHTML = `
+        <span class="sender-name"><strong>${name}</strong></span>
+        <span>${msg}</span>
+        <span class="muted">${new Date().toLocaleTimeString()}</span>
+      `;
+    }
+
+    messages.appendChild(content);
+    messages.scrollTop = messages.scrollHeight;
+  };
+
+  // Listen for incoming messages
+  socketio.on("message", (data) => {
+    createMessage(data.name, data.message);
+  });
+
+  // Send message
+  const sendMessage = () => {
+    const messageInput = document.getElementById("message");
+    const msg = messageInput.value.trim();
+    if (!msg) return;
+    socketio.emit("message", { data: msg });
+    messageInput.value = "";
+  };
+
+  // Enter key sends message
+  document.getElementById("message").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") sendMessage();
+  });
+
+  // Load previous messages from Flask
+  {% for msg in messages %}
+    createMessage("{{ msg.name }}", "{{ msg.message }}");
+  {% endfor %}
+</script>
+
+{% endblock %}

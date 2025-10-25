@@ -1,0 +1,297 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #1e3c72, #2a5298);
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(4px);
+}
+
+.contenter {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 90vw;
+  max-width: 600px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.contenter:hover {
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  transform: translateY(-4px);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.join {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+label {
+  font-weight: bold;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+h2,
+h3 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  color: #f0f0f0;
+}
+
+input[type="text"] {
+  padding: 0.6rem;
+  border: none;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.8);
+  color: #333;
+  font-size: 1rem;
+  transition: box-shadow 0.3s ease;
+  width: 100%;
+}
+
+input[type="text"]:focus {
+  box-shadow: 0 0 5px #00c6ff;
+  outline: none;
+}
+
+button {
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #00c6ff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+  background-color: #0072ff;
+  box-shadow: 0 0 10px rgba(0, 198, 255, 0.6);
+}
+
+ul {
+  background-color: #ff4c4c;
+  padding: 0.5rem;
+  border-radius: 6px;
+  list-style: none;
+  color: white;
+  font-weight: bold;
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  50% {
+    transform: translateX(5px);
+  }
+
+  75% {
+    transform: translateX(-5px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.message-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  width: 90vw;
+  max-width: 600px;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 1.5rem;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.message-box:hover {
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+  transform: translateY(-4px);
+}
+
+h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #f0f0f0;
+}
+
+.messages {
+  flex: 1;
+  width: 100%;
+  overflow-y: auto;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+  scroll-behavior: smooth;
+  /* Key: Flex container for vertical stacking and horizontal alignment */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inputs {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+#message {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #333;
+  font-size: 1rem;
+  transition: box-shadow 0.3s ease;
+}
+
+#message:focus {
+  outline: none;
+  box-shadow: 0 0 6px #00c6ff;
+}
+
+#send-btn:hover {
+  background-color: #0072ff;
+  box-shadow: 0 0 10px rgba(0, 198, 255, 0.6);
+}
+/* Shared bubble style */
+.text {
+  max-width: 70%;
+  padding: 12px 18px;
+  border-radius: 20px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  animation: fadeIn 0.3s ease-in-out;
+  margin-bottom: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Right-side (your) messages */
+.self-message {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: #fff;
+  border-bottom-right-radius: 5px;
+  box-shadow: 0 4px 12px rgba(0, 114, 255, 0.4);
+}
+
+.self-message::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: -10px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid #0072ff;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+}
+
+/* Left-side (others) messages */
+.other-message {
+  align-self: flex-start;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  color: #f5f5f5;
+  border-bottom-left-radius: 5px;
+  box-shadow: 0 4px 12px rgba(142, 132, 132, 0.3);
+}
+
+.other-message::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -10px;
+  width: 0;
+  height: 0;
+  border-right: 10px solid rgba(55, 51, 51, 0.55);
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+}
+
+/* Hover effect to lift bubbles */
+.text:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Sender name inside bubble */
+.sender-name {
+  font-weight: bold;
+  margin-bottom: 3px;
+  font-size: 0.85rem;
+}
+
+/* Muted timestamp */
+.muted {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.7);
+  align-self: flex-end;
+  margin-top: 4px;
+}
+
+/* Optional: subtle message bounce on new messages */
+@keyframes popIn {
+  0% { transform: scale(0.9); opacity: 0; }
+  60% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.text.new-message {
+  animation: popIn 0.25s ease;
+}
+
+/* Hide scrollbar but keep scrolling */
+.messages::-webkit-scrollbar {
+  width: 0px;  /* Chrome, Safari */
+  background: transparent;
+}
+
+.messages {
+  -ms-overflow-style: none;  /* IE, Edge */
+  scrollbar-width: none;     /* Firefox */
+}
